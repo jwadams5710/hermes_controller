@@ -14,7 +14,21 @@ Its main job is a **business incubator**: AI workers brainstorm ideas, research 
 |---|---|---|
 | **Thinker** (Hermes Control) | The brain | Runs research workers through a staged workflow: brainstorm → research → critique → revise → final review → pitch. Start / Pause / Continue / Safe Shutdown, live worker logs, a plan queue and settings. Has a menu-bar **STOP AI** button. |
 | **Hands** | The hands | A separate app for actions in the real world: open a website, fetch a page, open an app, run a Shortcut. It refuses to run unless Thinker is paused at a checkpoint and the local model is healthy, so thinking and acting never happen at the same time. |
-| **Dock** | The status light | A live Dock icon that draws system RAM and GPU load, so you can see at a glance how hard the local model is working. |
+| **Dock** | The switchboard | A small control panel for the Hermes server: Start / Pause / Safe Shutdown, server pairing status, and a **RAM Clear** that quits selected apps to free memory for the model. Its live Dock icon draws system RAM and GPU load, so you can see at a glance how hard the local model is working. |
+
+## Screenshots
+
+**Thinker (Hermes Control)**: two workers in the critique stage, with checkpointed logs, the memory guard and the "Safe to close" state.
+
+![Thinker / Hermes Control main window](docs/screenshots/thinker.png)
+
+**Hands**: actions wait in a queue until you review and run them.
+
+![Hermes Hands action queue](docs/screenshots/hands.png)
+
+**Dock**: server controls and the memory tool.
+
+![Hermes Dock control panel](docs/screenshots/dock.png)
 
 ## Architecture
 
@@ -53,7 +67,8 @@ Its main job is a **business incubator**: AI workers brainstorm ideas, research 
 
 ```
 apps/
-  Sources/            SwiftUI/AppKit source for Thinker, Hands and the Dock icon
+  Sources/            SwiftUI/AppKit source for Thinker, Hands and the live Dock icon
+                      (the Dock control panel lives in a separate project, not included yet)
   HandsResources/     Hands session config and its guarded launcher script
   probes/             Small Swift probes used to test the icon, worker status and freeze alerts
   icons/              Role icons (.icns)
@@ -67,6 +82,7 @@ runtime/
 notifications/        Notification policy tests and the release patch tooling
 scripts/              Release patching, settings-UI patching and run observers
 tests/                Unit tests (92), plus live/ integration tests that need the full stack
+docs/screenshots/     App screenshots
 ```
 
 ## Running the tests
