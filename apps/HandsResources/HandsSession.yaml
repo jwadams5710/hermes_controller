@@ -1,0 +1,9 @@
+model:
+  provider: custom
+  default: incubator-qwen9b
+  base_url: http://127.0.0.1:11434/v1
+browser:
+  cloud_provider: local
+  use_real_profile: false
+terminal:
+  backend: local

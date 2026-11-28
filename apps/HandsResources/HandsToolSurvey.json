@@ -1,0 +1,8 @@
+[
+  {"name":"Web search and extraction","status":"Verified in Thinker","detail":"Hermes Exa search, Firecrawl extraction and cached source reads are installed. The supervised H2 session enables web tools in its own profile."},
+  {"name":"Local browser","status":"Verified with Qwen","detail":"Hermes browser_exec opened a public test page through bundled Chromium. H2 uses a fresh browser profile."},
+  {"name":"Mac apps and Shortcuts","status":"Built in","detail":"Queue and review actions for supported apps or named Shortcuts. macOS handles any app-specific prompts."},
+  {"name":"File and Terminal tools","status":"Enabled in supervised session","detail":"Use the local Hermes session for file and shell work. Its starting directory and history live in the Hands profile."},
+  {"name":"Desktop computer use","status":"Mac permission needed","detail":"CuaDriver 0.21.0 is installed and Accessibility is granted. Enable Screen Recording for CuaDriver to capture app windows."},
+  {"name":"App connectors (MCP)","status":"Available per app","detail":"Hermes supports MCP. Select and authorize each account integration you want to use."}
+]

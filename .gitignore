@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build output and app bundles
+build/
+*.app
+*.zip
+DerivedData/
+.build/
+
+# Runtime state, logs and local data (never commit)
+*.log
+*.jsonl
+*.lock
+*.db
+*.db-*
+state.json
+settings.json
+auth.json
+.env
+*.pem
+*.key
+
+# macOS
+.DS_Store
